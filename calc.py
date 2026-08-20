@@ -6,7 +6,9 @@ def calculadora(a, b, operacao):
     elif operacao == "multiplicacao":
         return a * b
     elif operacao == "divisao":
-        return a / b  # erro: não trata divisão por zero
+        if b == 0:
+            return "Erro: divisão por zero"
+        return a / b
     else:
         return None
 
@@ -18,7 +20,7 @@ def main():
     op = input("Digite a operacao (soma, subtracao, multiplicacao, divisao): ")
 
     resultado = calculadora(a, b, op)
-    print("Resultado: " + resultado)  # erro: concatenando string com número
+    print(f"Resultado: {resultado}")
 
 
 if __name__ == "__main__":
