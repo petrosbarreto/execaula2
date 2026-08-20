@@ -6,7 +6,8 @@ def calculadora(a, b, operacao):
     elif operacao == "multiplicacao":
         return a * b
     elif operacao == "divisao":
-        return a / b  # erro: não trata divisão por zero
+        return a / b  
+    # erro: não trata divisão por zero
     else:
         return None
 
