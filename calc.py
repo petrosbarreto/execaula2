@@ -6,19 +6,29 @@ def calculadora(a, b, operacao):
     elif operacao == "multiplicacao":
         return a * b
     elif operacao == "divisao":
-        return a / b  # erro: não trata divisão por zero
+        if b == 0:
+            return "Erro: Divisão por zero não é permitida."
+        return a / b
     else:
-        return None
+        return "Erro: Operação inválida."
 
 
 def main():
     print("Calculadora simples")
-    a = int(input("Digite o primeiro numero: "))
-    b = int(input("Digite o segundo numero: "))
-    op = input("Digite a operacao (soma, subtracao, multiplicacao, divisao): ")
+    try:
+        a = float(input("Digite o primeiro número: "))
+        b = float(input("Digite o segundo número: "))
+    except ValueError:
+        print("Erro: Por favor, digite números válidos.")
+        return
+
+    op = input(
+        "Digite a operação (soma, subtracao, multiplicacao, divisao): "
+    ).strip().lower()
 
     resultado = calculadora(a, b, op)
-    print("Resultado: " + resultado)  # erro: concatenando string com número
+    
+    print(f"Resultado: {resultado}")
 
 
 if __name__ == "__main__":
