@@ -1,25 +1,25 @@
-def calculadora(a, b, operacao):
-    if operacao == "soma":
-        return a + b
-    elif operacao == "subtracao":
-        return a - b
-    elif operacao == "multiplicacao":
-        return a * b
-    elif operacao == "divisao":
-        return a / b  # erro: não trata divisão por zero
-    else:
-        return None
+def calculadora():
+    try:
+        numero1 = float(input("Digite o primeiro número: "))
+        operador = input("Digite a operação (+, -, *, /): ")
+        numero2 = float(input("Digite o segundo número: "))
 
+        if operador == "+":
+            resultado = numero1 + numero2
+        elif operador == "-":
+            resultado = numero1 - numero2
+        elif operador == "*":
+            resultado = numero1 * numero2
+        elif operador == "/":
+            resultado = numero1 / numero2
+        else:
+            raise ValueError("Operação inválida.")
 
-def main():
-    print("Calculadora simples")
-    a = int(input("Digite o primeiro numero: "))
-    b = int(input("Digite o segundo numero: "))
-    op = input("Digite a operacao (soma, subtracao, multiplicacao, divisao): ")
+        print(f"Resultado: {resultado}")
 
-    resultado = calculadora(a, b, op)
-    print("Resultado: " + resultado)  # erro: concatenando string com número
+    except ValueError as erro:
+        print(f"Erro: {erro}")
+    except ZeroDivisionError:
+        print("Erro: não é possível dividir por zero.")
 
-
-if __name__ == "__main__":
-    main()
+calculadora()
